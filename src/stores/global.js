@@ -1,4 +1,8 @@
 import { defineStore } from 'pinia';
+import { makeSchedule } from '@/utils/schedule';
+import annaPhoto from '@/assets/two.png';
+import mikhailPhoto from '@/assets/three.png';
+import elenaPhoto from '@/assets/four.png';
 
 export const useGlobalStore = defineStore('globalStore', {
   state: () => {
@@ -66,12 +70,11 @@ export const useGlobalStore = defineStore('globalStore', {
         id: 1,
         name: 'Анна Иванова',
         role: 'Топ-мастер',
-        schedule: {
-          '2025-08-21': ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
-          '2025-08-22': ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
-          '2025-08-23': ['12:00', '13:00', '14:00', '15:00', '16:00'],
-        },
-        img: '/src/assets/two.png',
+        schedule: makeSchedule({
+          workDays: [1, 2, 3, 4, 5],
+          times: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
+        }),
+        img: annaPhoto,
         availableServices: [
           'Удлинённая стрижка 1',
           'Удлинённая стрижка 2',
@@ -88,12 +91,11 @@ export const useGlobalStore = defineStore('globalStore', {
         id: 2,
         name: 'Михаил Петров',
         role: 'Мастер',
-        schedule: {
-          '2025-08-24': ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
-          '2025-08-25': ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
-          '2025-08-26': ['12:00', '13:00', '14:00', '15:00', '16:00'],
-        },
-        img: '/src/assets/three.png',
+        schedule: makeSchedule({
+          workDays: [2, 3, 4, 5, 6],
+          times: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
+        }),
+        img: mikhailPhoto,
         availableServices: [
           'Удлинённая стрижка 3',
           'Удлинённая стрижка 4',
@@ -109,12 +111,11 @@ export const useGlobalStore = defineStore('globalStore', {
         id: 3,
         name: 'Елена Смирнова',
         role: 'Топ-мастер',
-        schedule: {
-          '2025-08-27': ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
-          '2025-08-28': ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
-          '2025-08-29': ['12:00', '13:00', '14:00'],
-        },
-        img: '/src/assets/four.png',
+        schedule: makeSchedule({
+          workDays: [3, 4, 5, 6, 0],
+          times: ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
+        }),
+        img: elenaPhoto,
         availableServices: [
           'Удлинённая стрижка 1',
           'Удлинённая стрижка 5',
@@ -133,9 +134,6 @@ export const useGlobalStore = defineStore('globalStore', {
     const savedBarbers = localStorage.getItem('barbers');
     const savedBookings = localStorage.getItem('bookings');
 
-    console.log('Saved barbers from localStorage:', savedBarbers);
-    console.log('Initial barbers:', initialBarbers);
-
     let barbers;
     try {
       barbers = savedBarbers ? JSON.parse(savedBarbers) : initialBarbers;
@@ -143,7 +141,6 @@ export const useGlobalStore = defineStore('globalStore', {
       console.error('Error parsing savedBarbers:', e);
       barbers = initialBarbers;
     }
-    console.log('Loaded barbers:', barbers);
 
     return {
       selectedBlocks: [],
@@ -173,50 +170,38 @@ export const useGlobalStore = defineStore('globalStore', {
     addSelectedBlock(block) {
       if (!this.selectedBlocks.some(b => b.moreLabel === block.moreLabel)) {
         this.selectedBlocks.push(block);
-        console.log('Added service:', block, 'Current selectedBlocks:', this.selectedBlocks);
       }
     },
     removeSelectedBlock(moreLabel) {
       this.selectedBlocks = this.selectedBlocks.filter(b => b.moreLabel !== moreLabel);
-      console.log('Removed service:', moreLabel, 'Current selectedBlocks:', this.selectedBlocks);
     },
     clearSelectedBlocks() {
       this.selectedBlocks = [];
-      console.log('Cleared all services, selectedBlocks:', this.selectedBlocks);
     },
     setSelectedMaster(master) {
       this.selectedMaster = master;
-      console.log('Set master:', master, 'Current selectedMaster:', this.selectedMaster);
-      console.log('Master schedule:', master.schedule);
     },
     setSelectedTime(time) {
       this.selectedTime = time;
-      console.log('Set time:', time, 'Current selectedTime:', this.selectedTime);
     },
     setSelectedDate(date) {
       this.selectedDate = date;
-      console.log('Set date:', date, 'Current selectedDate:', this.selectedDate);
       if (!this.selectedTime) {
         const defaultTime = this.defaultTimes[0];
         this.setSelectedTime(defaultTime);
-        console.log('Set default time:', defaultTime);
       }
     },
     clearSelectedMaster() {
       this.selectedMaster = null;
-      console.log('Cleared master, selectedMaster:', this.selectedMaster, 'selectedTime:', this.selectedTime);
     },
     clearSelectedTime() {
       this.selectedTime = null;
-      console.log('Cleared time, selectedTime:', this.selectedTime);
     },
     clearSelectedDate() {
       this.selectedDate = null;
-      console.log('Cleared date, selectedDate:', this.selectedDate);
     },
     updateBookingData(field, value) {
       this.bookingData[field] = value;
-      console.log('Updated booking data:', field, value, 'Current bookingData:', this.bookingData);
     },
     clearBookingData() {
       this.bookingData = {
@@ -227,11 +212,9 @@ export const useGlobalStore = defineStore('globalStore', {
         agreement1: false,
         agreement2: false,
       };
-      console.log('Cleared booking data, bookingData:', this.bookingData);
     },
     updateLoginData(field, value) {
       this.loginData[field] = value;
-      console.log('Updated login data:', field, value, 'Current loginData:', this.loginData);
     },
     clearLoginData() {
       this.loginData = {
@@ -239,7 +222,6 @@ export const useGlobalStore = defineStore('globalStore', {
         email: '',
         password: '',
       };
-      console.log('Cleared login data, loginData:', this.loginData);
     },
     clearAll() {
       this.selectedBlocks = [];
@@ -248,48 +230,40 @@ export const useGlobalStore = defineStore('globalStore', {
       this.selectedDate = null;
       this.clearBookingData();
       this.clearLoginData();
-      console.log('Cleared all data, state:', this.$state);
     },
     addBooking(booking) {
       this.bookings.push(booking);
       localStorage.setItem('bookings', JSON.stringify(this.bookings));
-      console.log('Added booking:', booking, 'Current bookings:', this.bookings);
     },
     addBarber(barber) {
       this.barbers.push(barber);
       localStorage.setItem('barbers', JSON.stringify(this.barbers));
-      console.log('Added barber:', barber, 'Current barbers:', this.barbers);
     },
     updateBarber(updatedBarber) {
       const index = this.barbers.findIndex(b => b.id === updatedBarber.id);
       if (index !== -1) {
         this.barbers[index] = updatedBarber;
         localStorage.setItem('barbers', JSON.stringify(this.barbers));
-        console.log('Updated barber:', updatedBarber, 'Current barbers:', this.barbers);
       }
     },
     deleteBarber(id) {
       this.barbers = this.barbers.filter(b => b.id !== id);
       localStorage.setItem('barbers', JSON.stringify(this.barbers));
-      console.log('Deleted barber id:', id, 'Current barbers:', this.barbers);
     },
     addService(service) {
       this.services.push(service);
       localStorage.setItem('services', JSON.stringify(this.services));
-      console.log('Added service:', service, 'Current services:', this.services);
     },
     updateService(updatedService, oldMORELabel) {
       const index = this.services.findIndex(s => s.moreLabel === oldMORELabel);
       if (index !== -1) {
         this.services[index] = updatedService;
         localStorage.setItem('services', JSON.stringify(this.services));
-        console.log('Updated service:', updatedService, 'Current services:', this.services);
       }
     },
     deleteService(moreLabel) {
       this.services = this.services.filter(s => s.moreLabel !== moreLabel);
       localStorage.setItem('services', JSON.stringify(this.services));
-      console.log('Deleted service:', moreLabel, 'Current services:', this.services);
     },
     getAverageRating(masterId) {
       const master = this.barbers.find(b => b.id === masterId);
@@ -298,7 +272,6 @@ export const useGlobalStore = defineStore('globalStore', {
       }
       const totalStars = master.reviews.reduce((sum, review) => sum + review.stars, 0);
       const average = (totalStars / master.reviews.length).toFixed(1);
-      console.log('Calculated average rating for masterId:', masterId, 'Average:', average);
       return average;
     },
     addReview(masterId, review) {
@@ -311,20 +284,13 @@ export const useGlobalStore = defineStore('globalStore', {
           comment: review.comment || '',
         });
         localStorage.setItem('barbers', JSON.stringify(this.barbers));
-        console.log('Added review for masterId:', masterId, 'Review:', review, 'Current reviews:', master.reviews);
       }
     },
     getBarberSchedule(barberId, date) {
-      console.log('Looking for master with id:', barberId);
-      console.log('All barbers:', this.barbers);
       const master = this.barbers.find(b => b.id === barberId);
       if (!master || !date) {
-        console.log(`No master found for id ${barberId} or no date provided: ${date}`);
         return [];
       }
-      console.log('Master found:', master);
-      console.log('Master schedule:', master.schedule);
-      console.log(`Schedule for ${date}:`, master.schedule[date]);
       return master.schedule[date] || [];
     },
     isFullyBooked() {

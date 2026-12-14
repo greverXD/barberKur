@@ -30,26 +30,19 @@ const changeLanguage = (lang) => {
   locale.value = lang;
   localLang.value = lang;
   isLanguageMenuOpen.value = false;
-  console.log('Изменён язык на:', lang);
 };
 
 const clearMaster = () => {
-  console.log('Очистка мастера, до:', store.selectedMaster, store.selectedTime);
   store.clearSelectedMaster();
-  console.log('Очистка мастера, после:', store.selectedMaster, store.selectedTime);
 };
 
 const clearTime = () => {
-  console.log('Очистка времени, до:', store.selectedTime, store.selectedDate);
   store.clearSelectedTime();
   store.clearSelectedDate();
-  console.log('Очистка времени, после:', store.selectedTime, store.selectedDate);
 };
 
 const clearServices = () => {
-  console.log('Очистка услуг, до:', store.selectedBlocks);
   store.clearSelectedBlocks();
-  console.log('Очистка услуг, после:', store.selectedBlocks);
 };
 
 const items = computed(() => [

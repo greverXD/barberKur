@@ -25,7 +25,6 @@ const defaultTimes = [
 ];
 
 onMounted(() => {
-  console.log('Selected master on mount:', store.selectedMaster);
   if (
     store.selectedMaster &&
     store.selectedDate &&
@@ -72,9 +71,6 @@ const calendarDays = computed(() => {
   const firstDay = firstDayOfMonth.value;
   const totalDays = daysInMonth.value;
 
-  console.log('Selected master in calendarDays:', store.selectedMaster);
-  console.log('Schedule keys:', store.selectedMaster ? Object.keys(store.selectedMaster.schedule) : 'No master selected');
-
   for (let i = 1; i < firstDay; i++) {
     days.push({ empty: true });
   }
@@ -82,14 +78,12 @@ const calendarDays = computed(() => {
   for (let i = 1; i <= totalDays; i++) {
     const date = new Date(currentYear.value, currentMonth.value, i);
     const dateStr = `${currentYear.value}-${String(currentMonth.value + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-    console.log('Сгенерированный dateStr:', dateStr);
     const isPast = date < today;
     const isSelected = store.selectedDate === dateStr;
     let isAvailable = true;
 
     if (store.selectedMaster) {
       const scheduleForDate = store.getBarberSchedule(store.selectedMaster.id, dateStr);
-      console.log(`Schedule for ${dateStr}:`, scheduleForDate);
       isAvailable = scheduleForDate.length > 0;
     } else if (store.selectedBlocks.length > 0) {
       const selectedServices = store.selectedBlocks.map(block => block.moreLabel);
@@ -101,7 +95,6 @@ const calendarDays = computed(() => {
       );
     }
     days.push({ day: i, date: dateStr, isPast, isSelected, isAvailable });
-    console.log(`Day ${dateStr}: isAvailable=${isAvailable}`);
   }
 
   return days;
@@ -110,23 +103,22 @@ const calendarDays = computed(() => {
 const selectDay = (date) => {
   const day = calendarDays.value.find(d => d.date === date);
   if (day.isPast || !day.isAvailable) {
-    console.log(`Cannot select date ${date}: isPast=${day.isPast}, isAvailable=${day.isAvailable}`);
     return;
   }
   store.setSelectedDate(date);
-  console.log('Selected date:', date);
 
 };
 
 const availableTimes = computed(() => {
   if (!store.selectedDate) return [];
-  console.log(`Available times for ${store.selectedDate}:`, defaultTimes);
-  return defaultTimes; 
+  if (store.selectedMaster) {
+    return store.getBarberSchedule(store.selectedMaster.id, store.selectedDate);
+  }
+  return defaultTimes;
 });
 
 const selectTime = (time) => {
   store.setSelectedTime(time);
-  console.log('Selected time:', time);
 
   if (store.selectedMaster && store.selectedDate && store.selectedTime) {
     if (store.selectedBlocks.length > 0) {
@@ -142,8 +134,6 @@ const handleBooking = () => {
     router.push({ name: 'book' });
   } else if (store.selectedDate && store.selectedTime) {
     router.push({ name: 'hehe' });
-  } else {
-    console.log('Не выбраны все необходимые данные');
   }
 };
 

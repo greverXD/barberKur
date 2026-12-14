@@ -21,7 +21,6 @@ const props = defineProps({
 const emit = defineEmits(['clear']);
 
 const handleClear = () => {
-  console.log('Clearing selected block, type:', props.type, 'data:', props.data);
   emit('clear');
 };
 </script>

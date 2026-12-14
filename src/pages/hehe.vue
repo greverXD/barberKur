@@ -53,10 +53,7 @@ const goToNext = () => {
     router.push({ name: 'master' });
   } else if (store.selectedBlocks.length > 0 && store.selectedMaster && (!store.selectedTime || !store.selectedDate)) {
     router.push({ name: 'time' });
-  } else {
-    console.log('Не выбраны все необходимые данные');
   }
-  console.log('goToNext:', store.selectedMaster, store.selectedTime, store.selectedDate, store.selectedBlocks);
 };
 
 const goToManageServices = () => {

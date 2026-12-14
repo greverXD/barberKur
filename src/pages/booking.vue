@@ -66,7 +66,6 @@ const submitBooking = () => {
       bookingData: { ...store.bookingData },
     };
     store.addBooking(booking);
-    console.log('Booking:', booking);
     store.clearAll();
     router.push({ name: 'home' });
   }

@@ -32,10 +32,8 @@ const router = useRouter();
 const handleClick = () => {
   if (props.action) {
     props.action();
-    console.log('InputBlock action triggered:', props.label);
   } else if (props.link) {
     router.push({ name: props.link });
-    console.log('Navigating to link:', props.link);
   }
 };
 </script>

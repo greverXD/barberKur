@@ -19,7 +19,6 @@ const selectMasterAndTime = (time) => {
   if (time) {
     store.setSelectedTime(time);
   }
-  console.log('Selected master and time:', store.selectedMaster, store.selectedTime);
 };
 
 const isMasterSelected = computed(() => {
@@ -46,7 +45,6 @@ const availableTimes = computed(() => {
     return [];
   }
   const times = store.getBarberSchedule(props.master.id, nearestDate.value).slice(0, 5);
-  console.log(`Available times for master ${props.master.id} on ${nearestDate.value}:`, times);
   return times;
 });
 </script>

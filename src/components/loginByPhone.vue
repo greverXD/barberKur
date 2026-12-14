@@ -22,7 +22,6 @@ const isPhoneValid = computed(() => {
 
 const submitPhone = () => {
   if (isPhoneValid.value) {
-    console.log('Sending code to phone:', phone.value);
     store.clearLoginData();
   }
 };

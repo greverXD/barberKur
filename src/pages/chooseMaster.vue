@@ -51,13 +51,10 @@ const availableTimes = computed(() => {
 
 const selectMaster = (master) => {
   store.setSelectedMaster(master);
-  console.log('Выбран мастер:', master);
-  console.log('Расписание мастера:', master.schedule);
 };
 
 const selectTime = (time) => {
   store.setSelectedTime(time);
-  console.log('Выбрано время:', time);
 };
 
 const goToTimeSelection = () => {
@@ -68,7 +65,6 @@ const goToTimeSelection = () => {
   } else {
     router.push({ name: 'time' }); 
   }
-  console.log('goToTimeSelection:', store.selectedMaster, store.selectedTime, store.selectedDate, store.selectedBlocks);
 };
 
 const goToManageBarbers = () => {
