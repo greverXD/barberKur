@@ -38,15 +38,15 @@ const toggleReviews = () => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto py-6">
     <div class="flex gap-x-2 mb-4">
       <router-link to="/master">
-        <img src="@/assets/arrow.png" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img src="@/assets/arrow.png" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img src="@/assets/arrow.png" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img src="@/assets/arrow.png" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -54,7 +54,7 @@ const toggleReviews = () => {
 
     <div v-if="master.id" class="flex flex-col gap-y-4">
       <div class="flex flex-col items-center">
-        <img :src="master.img" class="w-[12vw] h-[12vw] rounded-full mb-2" />
+        <img :src="master.img" class="w-24 h-24 sm:w-32 sm:h-32 object-cover rounded-full mb-2" />
         <p class="font-bold text-xl">{{ t(master.name) }}</p>
         <p class="text-gray-600">{{ t(master.role) }}</p>
         <div class="flex items-center gap-x-2 mt-2">
@@ -105,7 +105,7 @@ const toggleReviews = () => {
 
       <button
         @click="selectMaster"
-        class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 mt-4"
+        class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800 mt-4"
       >
         {{ t('selectMaster') }}
       </button>

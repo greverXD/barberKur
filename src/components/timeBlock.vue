@@ -11,9 +11,9 @@ const store = useGlobalStore();
 <template>
   <div
     v-if="store.selectedBlocks.length"
-    class="fixed bottom-0 z-50 bg-white rounded-lg shadow-md mx-auto"
+    class="fixed bottom-0 inset-x-0 z-50 bg-white rounded-t-lg shadow-md mx-auto w-full max-w-xl p-4"
   >
-    <div class="flex w-[40vw] flex-row justify-between gap-y-4">
+    <div class="flex w-full flex-row justify-between gap-x-4">
       <div>
         <div>
           <ul>
@@ -36,7 +36,7 @@ const store = useGlobalStore();
     </div>
 
     <router-link to="/master">
-      <div class="flex justify-center w-[40vw] bg-black text-white">
+      <div class="flex justify-center w-full h-12 items-center mt-4 rounded-xl bg-black text-white">
         <button>{{ t('book') }}</button>
       </div>
     </router-link>

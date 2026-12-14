@@ -25,12 +25,12 @@ const switchToPassword = () => {
   <div class="w-full max-w-md mx-auto py-6">
     <div class="flex gap-x-2">
       <RouterLink to="/">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </RouterLink>
       <div class="flex flex-col mb-4">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -44,7 +44,7 @@ const switchToPassword = () => {
       <button
         type="button"
         @click="switchToPhone"
-        class="w-[50%] h-[5vh] text-black font-medium"
+        class="w-[50%] h-10 text-black font-medium"
         :class="{ 'bg-gray-200': showPhoneLogin }"
       >
         {{ t('byPhone') }}
@@ -52,7 +52,7 @@ const switchToPassword = () => {
       <button
         type="button"
         @click="switchToPassword"
-        class="w-[50%] h-[5vh] text-black font-medium"
+        class="w-[50%] h-10 text-black font-medium"
         :class="{ 'bg-gray-200': !showPhoneLogin }"
       >
         {{ t('byPassword') }}

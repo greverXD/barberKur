@@ -194,30 +194,30 @@ const selectedDayDisplay = computed(() => {
 </script>
 
 <template>
-  <div class="w-[50vw] mx-auto py-6">
+  <div class="w-full max-w-2xl mx-auto pt-6 pb-28">
     <div class="flex gap-x-2 mb-4">
       <router-link to="/">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
     </div>
 
-    <div class="mb-4 flex items-center justify-between">
-      <button @click="prevMonth" class="p-2 bg-gray-200 rounded hover:bg-gray-300">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base">
+      <button @click="prevMonth" class="p-2 bg-gray-200 rounded hover:bg-gray-300 shrink-0">
         {{ t('prev') }}
       </button>
-      <select @change="selectMonth($event.target.value)" class="font-bold p-2 rounded">
+      <select @change="selectMonth($event.target.value)" class="font-bold p-2 rounded order-first w-full sm:order-none sm:w-auto">
         <option v-for="(month, index) in months" :key="index" :value="index" :selected="index === currentMonth">
           {{ month }} {{ currentYear }}
         </option>
       </select>
-      <button @click="nextMonth" class="p-2 bg-gray-200 rounded hover:bg-gray-300">
+      <button @click="nextMonth" class="p-2 bg-gray-200 rounded hover:bg-gray-300 shrink-0">
         {{ t('next') }}
       </button>
     </div>
@@ -240,7 +240,7 @@ const selectedDayDisplay = computed(() => {
           v-for="(day, index) in calendarDays"
           :key="index"
           :class="[
-            'w-[6vw] h-[6vh] flex items-center justify-center border rounded-lg',
+            'w-full h-10 sm:h-12 flex items-center justify-center border rounded-lg',
             day.isPast || !day.isAvailable ? 'bg-black text-gray-500 cursor-not-allowed' : 'bg-white hover:bg-gray-100 cursor-pointer',
             day.isSelected ? 'bg-blue-400 text-white' : '',
             day.empty ? 'invisible' : '',
@@ -252,12 +252,12 @@ const selectedDayDisplay = computed(() => {
       </div>
     </div>
 
-    <div v-if="store.selectedDate" class="flex flex-row w-[50vw] h-[10vh]">
-      <div class="flex items-center w-[40vw]">{{ t('morning') }}</div>
+    <div v-if="store.selectedDate" class="flex flex-row w-full min-h-16">
+      <div class="flex items-center flex-1">{{ t('morning') }}</div>
       <div class="flex items-center justify-center" @click="toggleOne">
         <img
           :src="arrow"
-          class="w-[1.5vw] h-[3vh]"
+          class="w-6 h-6 object-contain shrink-0"
           :class="toggleBlockOne ? 'rotate-0' : 'rotate-180'"
         />
       </div>
@@ -272,12 +272,12 @@ const selectedDayDisplay = computed(() => {
       />
     </div>
 
-    <div v-if="store.selectedDate" class="flex flex-row w-[50vw] h-[10vh]">
-      <div class="flex items-center w-[40vw]">{{ t('afternoon') }}</div>
+    <div v-if="store.selectedDate" class="flex flex-row w-full min-h-16">
+      <div class="flex items-center flex-1">{{ t('afternoon') }}</div>
       <div class="flex items-center justify-center" @click="toggleTwo">
         <img
           :src="arrow"
-          class="w-[1.5vw] h-[3vh]"
+          class="w-6 h-6 object-contain shrink-0"
           :class="toggleBlockTwo ? 'rotate-0' : 'rotate-180'"
         />
       </div>
@@ -292,12 +292,12 @@ const selectedDayDisplay = computed(() => {
       />
     </div>
 
-    <div v-if="store.selectedDate" class="flex flex-row w-[50vw] h-[10vh]">
-      <div class="flex items-center w-[40vw]">{{ t('evening') }}</div>
+    <div v-if="store.selectedDate" class="flex flex-row w-full min-h-16">
+      <div class="flex items-center flex-1">{{ t('evening') }}</div>
       <div class="flex items-center justify-center" @click="toggleThree">
         <img
           :src="arrow"
-          class="w-[1.5vw] h-[3vh]"
+          class="w-6 h-6 object-contain shrink-0"
           :class="toggleBlockThree ? 'rotate-0' : 'rotate-180'"
         />
       </div>
@@ -313,7 +313,7 @@ const selectedDayDisplay = computed(() => {
     </div>
 
     <div v-if="store.selectedDate && store.selectedTime" class="fixed bottom-0 left-0 w-full bg-white p-4 shadow-md z-50">
-      <button @click="handleBooking" class="w-[40vw] mx-auto h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 block">
+      <button @click="handleBooking" class="w-full max-w-xl mx-auto h-12 bg-black text-white rounded-xl hover:bg-gray-800 block">
         {{ t('book') }}
       </button>
     </div>

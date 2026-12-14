@@ -56,19 +56,19 @@ const submitLogin = async () => {
       @input="updateField('email', $event.target.value)"
       type="email"
       :placeholder="t('email')"
-      class="w-full h-[6vh] rounded-xl p-4 border"
+      class="w-full h-12 rounded-xl p-4 border"
     />
     <input
       v-model="password"
       @input="updateField('password', $event.target.value)"
       type="password"
       :placeholder="t('password')"
-      class="w-full h-[6vh] rounded-xl p-4 border"
+      class="w-full h-12 rounded-xl p-4 border"
     />
     <button
       :disabled="!isFormValid"
       @click="submitLogin"
-      class="w-full h-[6vh] rounded-xl"
+      class="w-full h-12 rounded-xl"
       :class="isFormValid ? 'bg-black text-white hover:bg-gray-800' : 'bg-gray-300 text-gray-500 cursor-not-allowed'"
     >
       {{ t('login') }}

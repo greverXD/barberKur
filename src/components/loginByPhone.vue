@@ -35,12 +35,12 @@ const submitPhone = () => {
       @input="updateField('phone', $event.target.value)"
       type="tel"
       :placeholder="t('phoneNumber')"
-      class="w-full h-[6vh] rounded-xl p-4 border"
+      class="w-full h-12 rounded-xl p-4 border"
     />
     <button
       :disabled="!isPhoneValid"
       @click="submitPhone"
-      class="w-full h-[6vh] rounded-xl"
+      class="w-full h-12 rounded-xl"
       :class="isPhoneValid ? 'bg-black text-white hover:bg-gray-800' : 'bg-gray-300 text-gray-500 cursor-not-allowed'"
     >
       {{ t('sendCode') }}

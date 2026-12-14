@@ -10,10 +10,10 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="w-[40vw] h-auto mx-auto">
-    <div class="flex flex-col w-[45vw] h-[18vh] justify-between">
-      <div class="flex flex-rows gap-x-4 w-[50vw] h-[4vh]">
-        <div class="flex items-center justify-center w-[3vw] h-[6vh] rounded-full bg-gray-200">
+  <div class="w-full max-w-xl h-auto mx-auto">
+    <div class="flex flex-col w-full py-2 justify-between">
+      <div class="flex flex-row items-center gap-x-4 w-full">
+        <div class="flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-gray-200">
           {{ name.charAt(0) }}
         </div>
         <div class="flex flex-col">

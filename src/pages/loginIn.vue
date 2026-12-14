@@ -61,29 +61,29 @@ const items = [
 </script>
 
 <template>
-  <div class="w-[40vw] h-auto mx-auto">
-    <div class="flex rounded-full bg-gray-400 w-[5vw] h-[10vh] items-center justify-center">
-      <img :src="people" class="w-[1.5vw] h-[3vh]" />
+  <div class="w-full max-w-xl h-auto mx-auto">
+    <div class="flex rounded-full bg-gray-400 w-16 h-16 shrink-0 items-center justify-center">
+      <img :src="people" class="w-6 h-6 object-contain shrink-0" />
     </div>
 
-    <div v-if="!user" class="flex flex-col gap-y-2 mb-[2vh]">
+    <div v-if="!user" class="flex flex-col gap-y-2 mb-4">
       <div class="flex items-center gap-x-4">
         <p class="text-4xl">{{ t('city') }}</p>
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 mt-[10px]" />
       </div>
       <p class="text-1xl font-bold">{{ t('street') }}</p>
       <button
         @click="goToLogin"
-        class="w-full h-[6vh] rounded-xl bg-black text-white hover:bg-gray-800 mt-4"
+        class="w-full h-12 rounded-xl bg-black text-white hover:bg-gray-800 mt-4"
       >
         {{ t('login') }}
       </button>
     </div>
 
-    <div v-if="user" class="flex flex-col gap-y-2 mb-[2vh]">
+    <div v-if="user" class="flex flex-col gap-y-2 mb-4">
       <div class="flex items-center gap-x-4">
         <p class="text-4xl">{{ t('city') }}</p>
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 mt-[10px]" />
       </div>
       <p class="text-1xl font-bold">{{ t('street') }}</p>
       <div class="flex flex-col gap-y-2">

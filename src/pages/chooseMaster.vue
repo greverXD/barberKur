@@ -79,15 +79,15 @@ const goToManageBarbers = () => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto pt-6 pb-28">
     <div class="flex gap-x-2">
       <router-link to="/">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col mb-4">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -97,7 +97,7 @@ const goToManageBarbers = () => {
       <p class="font-bold text-2xl">{{ mode === 'barber' ? t('specialist') : t('selectTime') }}</p>
     </div>
 
-    <button @click="goToManageBarbers" class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
+    <button @click="goToManageBarbers" class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
       {{ t('manageBarbers') }}
     </button>
 
@@ -128,7 +128,7 @@ const goToManageBarbers = () => {
     </div>
 
     <div v-if="(mode === 'barber' && store.selectedMaster) || (mode === 'time' && store.selectedTime)" class="fixed bottom-0 left-0 w-full bg-white p-4 shadow-md z-50">
-      <button @click="goToTimeSelection" class="w-[40vw] mx-auto h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 block">
+      <button @click="goToTimeSelection" class="w-full max-w-xl mx-auto h-12 bg-black text-white rounded-xl hover:bg-gray-800 block">
         {{ t('book') }}
       </button>
     </div>

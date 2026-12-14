@@ -16,6 +16,8 @@ import ButtonRecord from "./components/ui/buttonRecord.vue";
 
 <template>
    
-   <router-view />
+   <div class="px-4 sm:px-6">
+     <router-view />
+   </div>
 
 </template>

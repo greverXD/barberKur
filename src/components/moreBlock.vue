@@ -44,12 +44,12 @@ const isServiceAvailable = computed(() => {
 
 <template>
   <div v-if="isServiceAvailable">
-    <div class="flex w-[40vw] justify-between">
+    <div class="flex w-full justify-between gap-x-4">
       <p>{{ moreLabel }}</p>
       <input
         type="checkbox"
         v-model="completed"
-        class="w-[3vw] h-[3vh]"
+        class="w-5 h-5 shrink-0"
       />
     </div>
     <div>

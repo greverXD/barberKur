@@ -74,15 +74,15 @@ const submitBooking = () => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto py-6">
     <div class="flex gap-x-2">
       <router-link to="/">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col mb-4">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -110,27 +110,27 @@ const submitBooking = () => {
         @input="updateField('email', $event.target.value)"
         type="email"
         :placeholder="t('email')"
-        class="w-full h-[6vh] rounded-xl p-4 border"
+        class="w-full h-12 rounded-xl p-4 border"
       />
       <input
         v-model="phone"
         @input="updateField('phone', $event.target.value)"
         type="tel"
         :placeholder="t('phoneNumber')"
-        class="w-full h-[6vh] rounded-xl p-4 border"
+        class="w-full h-12 rounded-xl p-4 border"
       />
       <input
         v-model="name"
         @input="updateField('name', $event.target.value)"
         type="text"
         :placeholder="t('name')"
-        class="w-full h-[6vh] rounded-xl p-4 border"
+        class="w-full h-12 rounded-xl p-4 border"
       />
       <textarea
         v-model="comment"
         @input="updateField('comment', $event.target.value)"
         :placeholder="t('comment')"
-        class="w-full h-[12vh] rounded-xl p-4 border"
+        class="w-full h-28 rounded-xl p-4 border"
       ></textarea>
     </div>
 
@@ -166,7 +166,7 @@ const submitBooking = () => {
       <button
         :disabled="!isFormValid"
         @click="submitBooking"
-        class="w-full h-[6vh] rounded-xl"
+        class="w-full h-12 rounded-xl"
         :class="isFormValid ? 'bg-black text-white hover:bg-gray-800' : 'bg-gray-300 text-gray-500 cursor-not-allowed'"
       >
         {{ t('book') }}

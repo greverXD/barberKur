@@ -103,8 +103,8 @@ const lastBookingDateDisplay = computed(() => {
 </script>
 
 <template>
-  <div class="w-[40vw] h-[50vh] mx-auto">
-    <div class="flex w-[40vw] h-[10vh] justify-end items-center gap-x-4">
+  <div class="w-full max-w-xl mx-auto">
+    <div class="flex w-full h-16 justify-end items-center gap-x-4">
       <div class="relative">
         <button
           @click="isLanguageMenuOpen = !isLanguageMenuOpen"
@@ -140,19 +140,19 @@ const lastBookingDateDisplay = computed(() => {
       </div>
       <router-link to="/login">
         <div class="flex items-center justify-center">
-          <img :src="people" class="w-[1.5vw] h-[3vh]" />
+          <img :src="people" class="w-6 h-6 object-contain shrink-0" />
         </div>
       </router-link>
     </div>
 
-    <div class="flex rounded-full bg-gray-400 w-[5vw] h-[10vh] items-center justify-center">
-      <img :src="people" class="w-[1.5vw] h-[3vh]" />
+    <div class="flex rounded-full bg-gray-400 w-16 h-16 shrink-0 items-center justify-center">
+      <img :src="people" class="w-6 h-6 object-contain shrink-0" />
     </div>
 
-    <div class="flex flex-col gap-y-2 mb-[2vh]">
+    <div class="flex flex-col gap-y-2 mb-4">
       <div class="flex items-center gap-x-4">
         <p class="text-4xl">{{ t('city') }}</p>
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 mt-[10px]" />
       </div>
       
     </div>

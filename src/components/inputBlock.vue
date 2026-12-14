@@ -41,17 +41,17 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div class="flex w-[35vw] h-[10vh] flex-row justify-between cursor-pointer" @click="handleClick">
+  <div class="flex w-full min-h-16 flex-row justify-between cursor-pointer" @click="handleClick">
     <div class="flex flex-row items-center gap-x-2">
-      <div class="flex rounded-full bg-blue-100 w-[2.5vw] h-[5vh] items-center justify-center">
-        <img :src="img" class="w-[1.5vw] h-[3vh]">
+      <div class="flex rounded-full bg-blue-100 w-10 h-10 shrink-0 items-center justify-center">
+        <img :src="img" class="w-6 h-6 object-contain shrink-0">
       </div>
       <div>
         {{ label }}
       </div>
     </div>
     <div class="flex flex-row items-center">
-      <div><img v-if="icon" :src="icon" class="w-[1.5vw] h-[3vh] rotate-270"></div>
+      <div><img v-if="icon" :src="icon" class="w-6 h-6 object-contain shrink-0 rotate-270"></div>
     </div>
   </div>
 </template>

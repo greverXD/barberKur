@@ -22,15 +22,15 @@ const submitReview = () => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto py-6">
     <div class="flex gap-x-2 mb-4">
       <router-link :to="`/master/${masterId}`">
-        <img src="@/assets/arrow.png" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img src="@/assets/arrow.png" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img src="@/assets/arrow.png" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img src="@/assets/arrow.png" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -50,13 +50,13 @@ const submitReview = () => {
         <p class="font-bold">{{ t('reviewComment') }}</p>
         <textarea
           v-model="comment"
-          class="w-full h-[20vh] border rounded-xl p-4"
+          class="w-full h-40 border rounded-xl p-4"
           :placeholder="t('reviewComment')"
         ></textarea>
       </div>
       <button
         @click="submitReview"
-        class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800"
+        class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800"
         :disabled="!comment.trim()"
       >
         {{ t('submitReview') }}

@@ -46,7 +46,7 @@ const priceRange = computed(() => {
     v-if="store.selectedBlocks.length > 0"
     class="fixed bottom-0 left-0 w-full bg-white p-4 shadow-md z-50"
   >
-    <div class="flex w-[40vw] mx-auto flex-row justify-between gap-y-4">
+    <div class="flex w-full max-w-xl mx-auto flex-row justify-between gap-x-4">
       <div>
         <ul>
           <li v-for="block in store.selectedBlocks" :key="block.moreLabel">
@@ -61,7 +61,7 @@ const priceRange = computed(() => {
     </div>
     <button
       @click="$emit('go-to-next')"
-      class="w-[40vw] mx-auto mt-4 h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 block"
+      class="w-full max-w-xl mx-auto mt-4 h-12 bg-black text-white rounded-xl hover:bg-gray-800 block"
     >
       {{ t('book') }}
     </button>

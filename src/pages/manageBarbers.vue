@@ -152,15 +152,15 @@ const deleteBarber = (id) => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto py-6">
     <div class="flex gap-x-2">
       <router-link to="/master">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col mb-4">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -170,7 +170,7 @@ const deleteBarber = (id) => {
       <p class="font-bold text-2xl">{{ t('manageBarbers') }}</p>
     </div>
 
-    <button @click="addBarber" class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
+    <button @click="addBarber" class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
       {{ t('addBarber') }}
     </button>
 
@@ -179,7 +179,7 @@ const deleteBarber = (id) => {
     <div class="flex flex-col gap-y-4">
       <div v-for="barber in barbers" :key="barber.id" class="flex items-center justify-between p-4 border rounded-xl">
         <div class="flex items-center gap-x-4">
-          <img :src="barber.img" class="w-[1.5vw] h-[3vh]" />
+          <img :src="barber.img" class="w-10 h-10 rounded-full object-cover shrink-0" />
           <div>
             <p class="font-bold">{{ barber.name }}</p>
             <p class="text-sm">{{ barber.role }}</p>
@@ -189,7 +189,7 @@ const deleteBarber = (id) => {
       </div>
     </div>
 
-    <div v-if="isEditing" class="fixed bottom-0 left-0 w-full bg-white p-4 shadow-md z-50">
+    <div v-if="isEditing" class="fixed bottom-0 left-0 w-full max-h-[85vh] overflow-y-auto bg-white p-4 shadow-md z-50">
       <div class="mb-4">
         <label for="name" class="block text-sm font-medium text-gray-700">{{ t('barberName') }}</label>
         <input v-model="selectedBarber.name" type="text" id="name" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required />
@@ -259,8 +259,8 @@ const deleteBarber = (id) => {
         </div>
       </div>
       <div class="flex gap-x-2">
-        <button @click="saveBarber" class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800">{{ t('save') }}</button>
-        <button @click="deleteBarber(selectedBarber.id)" class="w-full h-[6vh] bg-red-600 text-white rounded-xl hover:bg-red-700">{{ t('delete') }}</button>
+        <button @click="saveBarber" class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800">{{ t('save') }}</button>
+        <button @click="deleteBarber(selectedBarber.id)" class="w-full h-12 bg-red-600 text-white rounded-xl hover:bg-red-700">{{ t('delete') }}</button>
       </div>
     </div>
   </div>

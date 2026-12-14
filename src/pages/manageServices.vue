@@ -106,15 +106,15 @@ const deleteService = (moreLabel) => {
 </script>
 
 <template>
-  <div class="w-[40vw] mx-auto py-6">
+  <div class="w-full max-w-xl mx-auto py-6">
     <div class="flex gap-x-2">
       <router-link to="/hehe">
-        <img :src="arrow" class="w-[1.5vw] h-[3vh] rotate-90 mt-[10px]" />
+        <img :src="arrow" class="w-6 h-6 object-contain shrink-0 rotate-90 mt-[10px]" />
       </router-link>
       <div class="flex flex-col mb-4">
         <div class="flex items-center gap-x-4">
           <p class="text-xl">{{ t('city') }}</p>
-          <img :src="arrow" class="w-[1vw] h-[2vh] mt-[10px]" />
+          <img :src="arrow" class="w-4 h-4 object-contain shrink-0 mt-[10px]" />
         </div>
         <p class="text-sm font-bold">{{ t('street') }}</p>
       </div>
@@ -124,7 +124,7 @@ const deleteService = (moreLabel) => {
       <p class="font-bold text-2xl">{{ t('manageServices') }}</p>
     </div>
 
-    <button @click="addService" class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
+    <button @click="addService" class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800 mb-4">
       {{ t('addService') }}
     </button>
 
@@ -140,7 +140,7 @@ const deleteService = (moreLabel) => {
       </div>
     </div>
 
-    <div v-if="isEditing" class="fixed bottom-0 left-0 w-full bg-white p-4 shadow-md z-50">
+    <div v-if="isEditing" class="fixed bottom-0 left-0 w-full max-h-[85vh] overflow-y-auto bg-white p-4 shadow-md z-50">
       <div class="mb-4">
         <label for="moreLabel" class="block text-sm font-medium text-gray-700">{{ t('serviceName') }}</label>
         <input v-model="selectedService.moreLabel" type="text" id="moreLabel" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required />
@@ -162,8 +162,8 @@ const deleteService = (moreLabel) => {
         <input v-model="selectedService.moneyTwo" type="text" id="moneyTwo" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" placeholder="например, 45" required />
       </div>
       <div class="flex gap-x-2">
-        <button @click="saveService" class="w-full h-[6vh] bg-black text-white rounded-xl hover:bg-gray-800">{{ t('save') }}</button>
-        <button @click="deleteService(selectedService.moreLabel)" class="w-full h-[6vh] bg-red-600 text-white rounded-xl hover:bg-red-700">{{ t('delete') }}</button>
+        <button @click="saveService" class="w-full h-12 bg-black text-white rounded-xl hover:bg-gray-800">{{ t('save') }}</button>
+        <button @click="deleteService(selectedService.moreLabel)" class="w-full h-12 bg-red-600 text-white rounded-xl hover:bg-red-700">{{ t('delete') }}</button>
       </div>
     </div>
   </div>
